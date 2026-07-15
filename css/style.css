@@ -1,0 +1,465 @@
+/* ==========================================================================
+   1. VARIÁVEIS GLOBAIS E PALETA DE CORES (Conforto & Sofisticação)
+   ========================================================================== */
+:root {
+    --bg-light: #f5f5f4;        /* Stone 100 - Conforto Visual */
+    --bg-card-light: #ffffff;
+    --text-light: #292524;      /* Stone 800 */
+    --accent: #d97706;          /* Amber 600 - Tom quente elegante */
+    --border-light: #e7e5e4;    /* Stone 200 */
+    
+    /* Variáveis do Modo Escuro */
+    --bg-dark: #1c1917;         /* Stone 900 */
+    --bg-card-dark: #27272a;    /* Zinc 800 */
+    --text-dark: #f5f5f4;       /* Stone 100 */
+    --border-dark: #44403c;     /* Stone 700 */
+}
+
+/* Base e Tipografia */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    transition: background-color 0.3s, color 0.3s;
+    line-height: 1.5;
+}
+
+/* Ativação do Modo Escuro via Classe no HTML */
+html.dark body {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+
+/* ==========================================================================
+   2. HEADER & MENU SUPERIOR
+   ========================================================================== */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    height: 80px;
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border-b: 1px solid var(--border-light);
+    display: flex;
+    align-items: center;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+html.dark header {
+    background-color: rgba(28, 25, 23, 0.8);
+    border-color: var(--border-dark);
+}
+
+.header-container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 0.05em;
+    color: inherit;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.menu-controls {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.accessibility-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    border-right: 1px solid var(--border-light);
+    padding-right: 16px;
+}
+
+html.dark .accessibility-group {
+    border-color: var(--border-dark);
+}
+
+/* Botões Modernos e Redondos */
+button, .btn-icon {
+    background: transparent;
+    border: none;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    color: inherit;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+button:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+html.dark button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+select {
+    font-size: 12px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.05);
+    color: inherit;
+    border: none;
+    cursor: pointer;
+}
+
+html.dark select {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.relative-badge {
+    position: relative;
+}
+
+.badge {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    background-color: var(--accent);
+    color: white;
+    font-size: 10px;
+    font-weight: bold;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ==========================================================================
+   3. CONTAINER PRINCIPAL E HERO BANNER
+   ========================================================================== */
+main {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 24px;
+}
+
+.hero-banner {
+    background-color: rgba(0, 0, 0, 0.03);
+    border-radius: 24px;
+    padding: 60px 24px;
+    text-align: center;
+    margin-bottom: 48px;
+    transition: background-color 0.3s;
+}
+
+html.dark .hero-banner {
+    background-color: rgba(255, 255, 255, 0.03);
+}
+
+.hero-tag {
+    font-size: 12px;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 16px;
+}
+
+.hero-title {
+    font-size: 42px;
+    font-weight: 300;
+    letter-spacing: -0.025em;
+    max-width: 650px;
+    margin: 0 auto 16px auto;
+}
+
+.hero-desc {
+    font-size: 16px;
+    color: #6b7280;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+html.dark .hero-desc {
+    color: #d1d5db;
+}
+
+/* BARRA DE PESQUISA */
+.search-container {
+    max-width: 500px;
+    margin: 0 auto 48px auto;
+    position: relative;
+}
+
+.search-input {
+    width: 100%;
+    padding: 14px 16px 14px 48px;
+    font-size: 15px;
+    background-color: var(--bg-card-light);
+    border: 1px solid var(--border-light);
+    border-radius: 16px;
+    color: inherit;
+    outline: none;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.2);
+}
+
+html.dark .search-input {
+    background-color: var(--bg-card-dark);
+    border-color: var(--border-dark);
+}
+
+.search-icon {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+/* ==========================================================================
+   4. VITRINE DE PRODUTOS (GRID E CARDS)
+   ========================================================================== */
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+}
+
+.section-title {
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.results-count {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+/* Card Individual */
+.product-card {
+    background-color: var(--bg-card-light);
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s;
+}
+
+html.dark .product-card {
+    background-color: var(--bg-card-dark);
+    border-color: var(--border-dark);
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+}
+
+.image-wrapper {
+    position: relative;
+    height: 260px;
+    overflow: hidden;
+    background-color: rgba(0,0,0,0.02);
+}
+
+.product-image {
+    width: 100%;
+    height: 100%;
+    object-cover: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image {
+    transform: scale(1.05);
+}
+
+.card-content {
+    padding: 20px;
+}
+
+.product-category {
+    font-size: 11px;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    display: block;
+    margin-bottom: 6px;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+}
+
+.product-desc {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 16px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+html.dark .product-desc {
+    color: #9ca3af;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-price {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.btn-cart-add {
+    background-color: var(--text-light);
+    color: white;
+    padding: 10px;
+    border-radius: 12px;
+    transition: background-color 0.2s;
+}
+
+html.dark .btn-cart-add {
+    background-color: #4b5563;
+}
+
+.btn-cart-add:hover {
+    background-color: var(--accent);
+}
+
+/* ==========================================================================
+   5. RODAPÉ E REDES SOCIAIS
+   ========================================================================== */
+footer {
+    background-color: rgba(0, 0, 0, 0.02);
+    border-top: 1px solid var(--border-light);
+    padding: 48px 0;
+    margin-top: 80px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+html.dark footer {
+    background-color: #12100e;
+    border-color: var(--border-dark);
+}
+
+.footer-container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+}
+
+@media (min-width: 768px) {
+    .footer-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+}
+
+.copyright {
+    text-align: center;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+@media (min-width: 768px) {
+    .copyright {
+        text-align: left;
+    }
+}
+
+.copyright span {
+    font-weight: 600;
+    color: var(--text-light);
+}
+
+html.dark .copyright span {
+    color: var(--text-dark);
+}
+
+.social-links {
+    display: flex;
+    gap: 16px;
+}
+
+.social-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--bg-card-light);
+    border: 1px solid var(--border-light);
+    color: #6b7280;
+    text-decoration: none;
+    transition: all 0.2s;
+}
+
+html.dark .social-icon {
+    background-color: var(--bg-card-dark);
+    border-color: var(--border-dark);
+    color: #9ca3af;
+}
+
+.social-icon:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+    transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   6. ACESSIBILIDADE ADICIONAL (VLIBRAS FIX)
+   ========================================================================== */
+.enabled {
+    z-index: 99999 !important;
+}
+
+.text-amber-600 {
+    color: var(--accent) !important;
+}   

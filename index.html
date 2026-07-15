@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alento | Conforto e Estilo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="bg-stone-50 text-stone-800 dark:bg-stone-900 dark:text-stone-100 font-sans" onload="lucide.createIcons()">
+
+    <header
+        class="sticky top-0 z-50 bg-white/80 dark:bg-stone-900/80 backdrop-blur-md border-b border-stone-200 dark:border-stone-800 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+
+            <a href="#" class="text-2xl font-semibold tracking-wide text-stone-900 dark:text-white">
+                ALENTO<span class="text-amber-600">.</span>
+            </a>
+
+            <div class="flex items-center gap-4 sm:gap-6">
+                <div class="flex items-center gap-2 border-r border-stone-200 dark:border-stone-700 pr-4">
+                    <button id="btn-audio" onclick="toggleAudioReader()"
+                        class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition"
+                        title="Ativar Leitura ao passar o mouse">
+                        <i data-lucide="volume-x" id="audio-icon" class="w-5 h-5"></i>
+                    </button>
+
+                    <select id="voice-gender"
+                        class="text-xs bg-stone-100 dark:bg-stone-800 text-stone-700 dark:text-stone-300 rounded p-1 border-none focus:ring-2 focus:ring-amber-500">
+                        <option value="feminina">Voz Feminina</option>
+                        <option value="masculina">Voz Masculina</option>
+                    </select>
+                </div>
+
+                <button onclick="toggleTheme()"
+                    class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition"
+                    title="Alternar Tema">
+                    <i data-lucide="sun" class="hidden dark:block w-5 h-5"></i>
+                    <i data-lucide="moon" class="block dark:hidden w-5 h-5"></i>
+                </button>
+
+                <button
+                    class="relative p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition"
+                    title="Carrinho">
+                    <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    <span id="cart-count"
+                        class="absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+
+        <section
+            class="bg-stone-100 dark:bg-stone-800/50 rounded-3xl p-8 sm:p-12 md:p-16 text-center space-y-6 transition-colors">
+            <span class="text-xs tracking-widest text-amber-600 font-semibold uppercase">Moda Consciente &
+                Minimalista</span>
+            <h1 class="text-4xl sm:text-5xl font-light tracking-tight text-stone-900 dark:text-white max-w-2xl mx-auto">
+                Roupas feitas para abraçar o seu dia a dia.
+            </h1>
+            <p class="text-stone-600 dark:text-stone-300 max-w-lg mx-auto text-sm sm:text-base">
+                Toque suave, caimento perfeito e materiais de alta qualidade para garantir o seu conforto em qualquer
+                ocasião.
+            </p>
+        </section>
+
+        <div class="max-w-xl mx-auto">
+            <div class="relative">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-stone-400 w-5 h-5"></i>
+                <input type="text" id="search-input" onkeyup="filterProducts()"
+                    placeholder="Busque por casacos, calças, camisetas, vestidos..."
+                    class="w-full pl-12 pr-4 py-3 bg-white dark:bg-stone-800 border border-stone-200 dark:border-stone-700 rounded-2xl shadow-sm focus:outline-none focus:ring-2 focus:ring-amber-500 transition" />
+            </div>
+        </div>
+
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h2 class="text-2xl font-medium tracking-tight text-stone-900 dark:text-white">Destaques da Coleção</h2>
+                <span class="text-xs text-stone-500 dark:text-stone-400" id="results-count">Mostrando 4 produtos</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6" id="product-grid">
+
+                <div class="product-card group bg-white dark:bg-stone-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 border border-stone-100 dark:border-stone-800"
+                    data-name="casaco moletom algodão organico">
+                    <div class="relative bg-stone-100 dark:bg-stone-900 h-64 overflow-hidden">
+                        <img src="./img/WhatsApp Image 2026-07-14 at 19.41.45.jpeg" alt="Moletom Algodão Orgânico"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <span
+                            class="text-xs text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">Moletom</span>
+                        <h3 class="font-medium text-stone-800 dark:text-stone-100 text-lg">Suéter Algodão Orgânico</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">
+                            Toque aveludado e caimento relaxado ideal para dias frios. Produzido de forma 100%
+                            sustentável.
+                        </p>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-lg font-semibold text-stone-900 dark:text-white">R$ 189,90</span>
+                            <button
+                                onclick="addToCart('Suéter Algodão Orgânico', 189.90, 'https://images.unsplash.com/photo-1556905055-8f358a7a47b2?q=80&w=600&auto=format&fit=crop')"
+                                class="p-2 bg-stone-900 hover:bg-amber-600 text-white dark:bg-stone-700 dark:hover:bg-amber-600 rounded-xl transition">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group bg-white dark:bg-stone-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 border border-stone-100 dark:border-stone-800"
+                    data-name="calça linho pantona">
+                    <div class="relative bg-stone-100 dark:bg-stone-900 h-64 overflow-hidden">
+                        <img src="./img/WhatsApp Image 2026-07-14 at 19.41.45 (3).jpeg" alt="Calça de Linho Natural"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <span
+                            class="text-xs text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">Calças</span>
+                        <h3 class="font-medium text-stone-800 dark:text-stone-100 text-lg">Calça Linho Leve</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">
+                            Modelagem fluida e tecido respirável. Perfeita para manter a elegância em dias de sol.
+                        </p>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-lg font-semibold text-stone-900 dark:text-white">R$ 229,00</span>
+                            <button
+                                onclick="addToCart('Calça Linho Leve', 229.00, 'https://images.unsplash.com/photo-1509551388413-e18d0ac5d495?q=80&w=600&auto=format&fit=crop')"
+                                class="p-2 bg-stone-900 hover:bg-amber-600 text-white dark:bg-stone-700 dark:hover:bg-amber-600 rounded-xl transition">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group bg-white dark:bg-stone-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 border border-stone-100 dark:border-stone-800"
+                    data-name="camiseta basica premium preta cinza">
+                    <div class="relative bg-stone-100 dark:bg-stone-900 h-64 overflow-hidden">
+                        <img src="./img/WhatsApp Image 2026-07-14 at 19.41.45 (2).jpeg" alt="Camiseta Essencial"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <span
+                            class="text-xs text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">Camisetas</span>
+                        <h3 class="font-medium text-stone-800 dark:text-stone-100 text-lg">Camiseta Premium Algodão</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">
+                            A base de qualquer look confortável. Costura reforçada e durabilidade excepcional.
+                        </p>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-lg font-semibold text-stone-900 dark:text-white">R$ 79,90</span>
+                            <button
+                                onclick="addToCart('Camiseta Premium Algodão', 79.90, 'https://images.unsplash.com/photo-1521572267360-ee0c2909d518?q=80&w=600&auto=format&fit=crop')"
+                                class="p-2 bg-stone-900 hover:bg-amber-600 text-white dark:bg-stone-700 dark:hover:bg-amber-600 rounded-xl transition">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card group bg-white dark:bg-stone-800 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition duration-300 border border-stone-100 dark:border-stone-800"
+                    data-name="vestido midi confort algodão">
+                    <div class="relative bg-stone-100 dark:bg-stone-900 h-64 overflow-hidden">
+                        <img src="./img/WhatsApp Image 2026-07-14 at 19.41.45 (1).jpeg" alt="Vestido Confort"
+                            class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                    </div>
+                    <div class="p-5 space-y-3">
+                        <span
+                            class="text-xs text-amber-600 dark:text-amber-500 font-medium uppercase tracking-wider">Vestidos</span>
+                        <h3 class="font-medium text-stone-800 dark:text-stone-100 text-lg">Vestido Midi Casual</h3>
+                        <p class="text-xs text-stone-500 dark:text-stone-400 line-clamp-2">
+                            Simplicidade em peça única. Movimento leve e extremamente confortável.
+                        </p>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-lg font-semibold text-stone-900 dark:text-white">R$ 199,90</span>
+                            <button
+                                onclick="addToCart('Vestido Midi Casual', 199.90, 'https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=600&auto=format&fit=crop')"
+                                class="p-2 bg-stone-900 hover:bg-amber-600 text-white dark:bg-stone-700 dark:hover:bg-amber-600 rounded-xl transition">
+                                <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                            </button> 
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer
+        class="bg-stone-100 dark:bg-stone-950 border-t border-stone-200 dark:border-stone-800 py-12 transition-colors mt-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="text-center md:text-left text-sm text-stone-500 dark:text-stone-400">
+                    <p>&copy; 2026 ALENTO. Todos os direitos reservados.</p>
+                    <p class="mt-1">Desenvolvido por <span
+                            class="font-semibold text-stone-800 dark:text-stone-200">Barbara Higa</span> & <span
+                            class="font-semibold text-stone-800 dark:text-stone-200">Lucas Soares</span></p>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <a href="#"
+                        class="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-amber-600 hover:border-amber-600 transition"
+                        aria-label="Facebook">
+                        <i data-lucide="facebook" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#"
+                        class="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-amber-600 hover:border-amber-600 transition"
+                        aria-label="Instagram">
+                        <i data-lucide="instagram" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#"
+                        class="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-amber-600 hover:border-amber-600 transition"
+                        aria-label="Whatsapp">
+                        <i data-lucide="message-square" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#"
+                        class="p-3 rounded-full bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-800 text-stone-600 dark:text-stone-400 hover:text-amber-600 hover:border-amber-600 transition"
+                        aria-label="TikTok">
+                        <i data-lucide="music" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div vw class="enabled">
+        <div vw-access-button class="active"></div>
+        <div vw-plugin-wrapper>
+            <div class="vw-plugin-top-wrapper"></div>
+        </div>
+    </div>
+    <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
+    <script>
+        new window.VLibras.Widget('https://vlibras.gov.br/app');
+    </script>
+
+    <button onclick="toggleCart()"
+        class="relative p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-600 dark:text-stone-300 transition"
+        title="Abrir Carrinho">
+        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+        <span id="cart-count"
+            class="absolute -top-1 -right-1 bg-amber-600 text-white text-[10px] font-bold rounded-full w-5 h-5 flex items-center justify-center">0</span>
+    </button>
+
+    <div id="cart-sidebar"
+        class="fixed inset-y-0 right-0 z-[100] w-full sm:w-[400px] bg-white dark:bg-stone-900 shadow-2xl border-l border-stone-200 dark:border-stone-800 transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="p-6 border-b border-stone-200 dark:border-stone-800 flex items-center justify-between">
+            <h3 class="text-lg font-medium text-stone-900 dark:text-white flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i> Seu Carrinho
+            </h3>
+            <button onclick="toggleCart()"
+                class="p-2 rounded-full hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-500 dark:text-stone-400">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <div id="cart-empty-state" class="text-center py-12 space-y-3">
+                <i data-lucide="shopping-cart" class="w-12 h-12 text-stone-300 dark:text-stone-600 mx-auto"></i>
+                <p class="text-stone-500 dark:text-stone-400 text-sm">Seu carrinho está vazio.</p>
+            </div>
+        </div>
+
+        <div class="p-6 border-t border-stone-200 dark:border-stone-800 bg-stone-50 dark:bg-stone-950/50 space-y-4">
+            <div class="flex items-center justify-between text-sm">
+                <span class="text-stone-500 dark:text-stone-400">Subtotal</span>
+                <span id="cart-subtotal" class="font-semibold text-stone-900 dark:text-white">R$ 0,00</span>
+            </div>
+            <div class="space-y-2">
+                <button onclick="checkout()"
+                    class="w-full py-3 bg-stone-900 hover:bg-amber-600 text-white dark:bg-amber-600 dark:hover:bg-amber-500 font-medium rounded-xl transition flex items-center justify-center gap-2">
+                    <i data-lucide="credit-card" class="w-4 h-4"></i> Finalizar Compra
+                </button>
+                <button onclick="clearCart()"
+                    class="w-full py-2 text-xs text-stone-500 dark:text-stone-400 hover:text-red-500 dark:hover:text-red-400 font-medium transition">
+                    Esvaziar Carrinho
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="cart-overlay" onclick="toggleCart()"
+        class="fixed inset-0 z-[99] bg-black/40 backdrop-blur-sm hidden transition-opacity"></div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
